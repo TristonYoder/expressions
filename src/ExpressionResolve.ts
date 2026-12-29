@@ -207,7 +207,7 @@ export function ResolveExpression(node: SomeExpressionNode, options: ResolveExpr
 	// Built on the first builtin call, as it costs far more than evaluating a typical small expression.
 	let functions: Record<string, BuiltinFunction> | undefined
 	const getFunctions = (): Record<string, BuiltinFunction> =>
-		(functions ??= Object.assign(Object.create(null), createExpressionFunctions(options.defaultTimezone), {
+		(functions ??= Object.assign(createExpressionFunctions(options.defaultTimezone), {
 			// Cloned like `$(...)`, so an expression can't mutate the host's stored value. Charge for walking
 			// it first, so repeatedly fetching a large host value in a loop can't clone unbounded data free.
 			getVariable: (ctx: ExpressionContext, variableIdOrLabel: string, name?: string) => {
